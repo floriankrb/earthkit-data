@@ -141,8 +141,14 @@ class Patch(dict):
     def as_dict(self):
         return dict(self)
 
-    # def components(self, name):
-    #     return self.proc.components(name)
+    # A patch does not define new keys, so the remapped keys and their
+    # components are those of the wrapped remapping (which can be a Patch).
+    @property
+    def lists(self):
+        return self.proc.lists
+
+    def components(self, name):
+        return self.proc.components(name)
 
 
 def build_remapping(mapping, patch=None, forced_build=True):

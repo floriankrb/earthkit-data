@@ -138,7 +138,10 @@ class UniqueValuesCollector:
         if isinstance(keys, list):
             keys = tuple(keys)
 
-        if self._cache is not None:
+        # The cache is keyed by the metadata key only, so values collected with a
+        # remapping/patch must neither be read from nor stored in it. A patch can
+        # contain arbitrary callables, so it cannot be made part of the cache key.
+        if self._cache is not None and not remapping:
             result = self._collect_with_cache(
                 iterable,
                 keys,
